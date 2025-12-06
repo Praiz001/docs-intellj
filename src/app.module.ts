@@ -1,6 +1,10 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { DocumentsModule } from './modules/documents/documents.module';
+import { StorageModule } from './modules/storage/storage.module';
+import { TestExtractionModule } from './modules/test-extraction/test-extraction.module';
+import { AiModule } from './modules/ai/ai.module';
 
 @Module({
   imports: [
@@ -31,6 +35,10 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       },
       inject: [ConfigService],
     }),
+    DocumentsModule,
+    StorageModule,
+    TestExtractionModule,
+    AiModule,
   ],
 })
 export class AppModule {}
